@@ -1,0 +1,10 @@
+const express = require('express');
+const { protect, authorize } = require('../middleware/auth');
+const ctrl = require('../controllers/advancedControllers');
+const r = express.Router();
+r.get('/', protect, ctrl.getTasks);
+r.post('/', protect, ctrl.createTask);
+r.put('/:id', protect, ctrl.updateTask);
+r.delete('/:id', protect, authorize('admin', 'hr'), ctrl.deleteTask);
+r.post('/:id/comments', protect, ctrl.addComment);
+module.exports = r;

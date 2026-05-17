@@ -1,0 +1,10 @@
+const express = require('express');
+const { protect, authorize } = require('../middleware/auth');
+const { deptController: ctrl } = require('../controllers/coreControllers');
+const r = express.Router();
+r.get('/', protect, ctrl.getDepartments);
+r.get('/:id', protect, ctrl.getDepartment);
+r.post('/', protect, authorize('admin', 'hr'), ctrl.createDepartment);
+r.put('/:id', protect, authorize('admin', 'hr'), ctrl.updateDepartment);
+r.delete('/:id', protect, authorize('admin'), ctrl.deleteDepartment);
+module.exports = r;

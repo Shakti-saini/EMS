@@ -1,0 +1,10 @@
+const express = require('express');
+const { protect, authorize } = require('../middleware/auth');
+const { attController: ctrl } = require('../controllers/coreControllers');
+const r = express.Router();
+r.post('/checkin', protect, ctrl.checkIn);
+r.post('/checkout', protect, ctrl.checkOut);
+r.get('/', protect, ctrl.getAttendance);
+r.get('/today', protect, ctrl.todayAttendance);
+r.get('/report/monthly', protect, ctrl.getMonthlyReport);
+module.exports = r;
