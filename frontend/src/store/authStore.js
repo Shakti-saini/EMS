@@ -24,7 +24,7 @@ const useAuthStore = create((set, get) => ({
   logout: () => {
     localStorage.removeItem('ems_token');
     set({ user: null, token: null });
-    window.location.href = '/login';
+    window.location.href = '/';
   },
 
   fetchMe: async () => {
